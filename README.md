@@ -1,12 +1,12 @@
 # 생성형 AI 교재 원고 저장소
 
-구성안은 [00_plan/book_structure.md](00_plan/book_structure.md), 작업 기록은 [LOG.md](LOG.md). 검사 기준은 [00_plan/persona_panel.md](00_plan/persona_panel.md), 표기 규칙은 [00_plan/style_guide.md](00_plan/style_guide.md), 사례 연결표는 [00_plan/shop_case_map.md](00_plan/shop_case_map.md).
+구성안은 [00_plan/book_structure.md](00_plan/book_structure.md), 작업 기록은 [LOG.md](LOG.md). 검사 기준은 [00_plan/persona_panel.md](00_plan/persona_panel.md), 표기 규칙은 [00_plan/style_guide.md](00_plan/style_guide.md), 사례 연결표는 [00_plan/shop_case_map.md](00_plan/shop_case_map.md), 그림 선정 기준은 [00_plan/figure_guide.md](00_plan/figure_guide.md), 그림·표 목록은 [02_refs/figure_list.md](02_refs/figure_list.md).
 
 ## 진행 현황
 
 | 장 | 기획안 | 검사 1 | 세부 기획안 | 검사 2 | 본문 | 검사 3 |
 |---|---|---|---|---|---|---|
-| 1장 | 완료 | 통과 | 완료 | 통과 | - | - |
+| 1장 | 완료 | 통과 | 완료 | 통과 | 초안 | 조건부 통과(분량은 판형 확정 뒤) |
 | 2장 | 완료 | 통과 | 완료 | 통과 | - | - |
 | 3장 | 완료 | 통과 | 완료 | 통과 | - | - |
 | 4장 | 완료 | 통과 | 완료 | 통과 | - | - |
