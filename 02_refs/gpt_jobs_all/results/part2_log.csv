@@ -1,0 +1,10 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2026-12-31T13:38:14+09:00,ch04_safe_info,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:38:47+09:00,ch04_meeting_flow,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:40:13+09:00,ch04_report_frame,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:44:35+09:00,ch04_summary_check,ok,,3,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,원 프롬프트 재생성 및 추가 페이지 번호 제거 보정
+2026-12-31T13:39:10+09:00,ch05_shop_card,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:40:45+09:00,ch05_legal_check,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:42:20+09:00,ch06_research_flow,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:41:18+09:00,ch06_paper_check,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
+2026-12-31T13:41:41+09:00,ch06_question_narrow,ok,,1,ChatGPT 이미지 생성,,1536x1024,refs/style_tokens.png;refs/style_flow.png,생성 및 시각 확인
