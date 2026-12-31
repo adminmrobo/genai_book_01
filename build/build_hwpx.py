@@ -56,8 +56,11 @@ def chapter(c):
         if l.startswith('>'):
             j = i; buf = []
             while j < len(L) and L[j].startswith('>'):
-                x = L[j][1:].strip(); x = re.sub(r'^받을 실행 결과\((.+)\)$', r'[실행 결과가 들어갈 자리: \1]', x); x = re.sub(r'^(새로 만드는|받을) 그림\((.+?)\).*$', r'[받을 그림: \2]', x); buf.append(x); j += 1
-            box(buf); i = j; continue
+                x = L[j][1:].strip()
+                if x.startswith('기존 원고의 그림을 그대로 쓴다'): j += 1; continue
+                x = re.sub(r'^받을 실행 결과\((.+)\)$', r'[실행 결과가 들어갈 자리: \1]', x); x = re.sub(r'^(새로 만드는|받을) 그림\((.+?)\).*$', r'[받을 그림: \2]', x); buf.append(x); j += 1
+            if buf: box(buf)
+            i = j; continue
         if l.startswith('- '): para('· ' + l[2:]); i += 1; continue
         para(l, small=l.startswith('**[그림') or l.startswith('**[표')); i += 1
 doc.add_heading('생성형 AI와 프롬프트: 콘텐츠 디자인에서 데이터 분석까지', level=1)
