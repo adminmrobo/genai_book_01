@@ -36,8 +36,8 @@ def picture(path):
     b = io.BytesIO(); im.save(b, 'JPEG', quality=85)
     wmm = 65 if h > w * 1.2 else (100 if w < h * 1.3 else 145)
     doc.add_picture(b.getvalue(), 'jpg', width_mm=wmm, height_mm=wmm * h / w, alignment='CENTER'); stat['그림'] += 1
-def chapter(c):
-    d = os.path.join(R, 'chapters', f'ch{c:02d}'); L = open(os.path.join(d, '03_draft.md'), encoding='utf-8').read().split('\n'); i = 0
+def chapter(c, path=None):
+    d = os.path.dirname(path) if path else os.path.join(R, 'chapters', f'ch{c:02d}'); L = open(path or os.path.join(d, '03_draft.md'), encoding='utf-8').read().split('\n'); i = 0
     while i < len(L):
         l = L[i]
         if not l.strip(): i += 1; continue
@@ -61,6 +61,7 @@ def chapter(c):
                 x = re.sub(r'^받을 실행 결과\((.+)\)$', r'[실행 결과가 들어갈 자리: \1]', x); x = re.sub(r'^(새로 만드는|받을) 그림\((.+?)\).*$', r'[받을 그림: \2]', x); buf.append(x); j += 1
             if buf: box(buf)
             i = j; continue
+        if re.match(r'\d+\. ', l): para(l); i += 1; continue
         if l.startswith('- '): para('· ' + l[2:]); i += 1; continue
         para(l, small=l.startswith('**[그림') or l.startswith('**[표')); i += 1
 doc.add_heading('생성형 AI와 프롬프트: 콘텐츠 디자인에서 데이터 분석까지', level=1)
@@ -71,8 +72,11 @@ for name, chs in PARTS:
     para('**' + name + '**')
     for c in chs:
         t = open(os.path.join(R, 'chapters', f'ch{c:02d}', '03_draft.md'), encoding='utf-8').readline().strip('# \n'); para('　' + t)
+chapter(0, os.path.join(R, 'chapters', 'front', '00_guide.md'))
 for name, chs in PARTS:
     doc.add_heading(name, level=1)
     for c in chs: chapter(c); print('장', c, stat['문단'], stat['표'], stat['그림'], flush=True)
+doc.add_heading('부록', level=1)
+for f in ('a1_answers.md', 'a2_glossary.md'): chapter(0, os.path.join(R, 'chapters', 'back', f))
 doc.tables.fix_page_overflow(scope="edited"); rep = doc.validate(); doc.save(OUT)
 print(stat); print('검증:', getattr(rep, 'ok', rep) if not hasattr(rep, 'errors') else (len(rep.errors), 'errors')); print(OUT, os.path.getsize(OUT) // 1024, 'KB')
