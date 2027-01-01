@@ -672,6 +672,134 @@ AI에게 콘티를 맡기면 매끈하게 색칠한 그림이 나오기 쉽다. 
 | 이어짐 | 앞 장면과 걷는 방향이 같은가 |
 | 어른으로 보이는가 | 높이나 비율 때문에 어려 보이지 않는가 |
 
+### 10.10.1 실제 그림으로 해 보기: 몸과 카메라의 구도선
+
+몸과 카메라도 같은 순서로 본다. 몸의 구도선은 막대 인형이다. 회색 타원이 머리, 초록 선이 어깨와 골반이다. 노랑은 인물의 오른팔, 빨강은 왼팔, 보라는 오른다리, 파랑은 왼다리다. 색은 보는 사람이 아니라 인물을 기준으로 한 왼쪽과 오른쪽이다. 카메라의 구도선에서는 청록 선이 원근선과 지평선이고, 주황 테두리가 카메라에 가장 가까운 부분이다.
+
+옷에 가린 어깨, 골반, 무릎은 옷의 모양을 보고 짐작한 자리다. 비율과 각도는 화면에서 잰 값이어서 실제 몸의 길이와는 다르다.
+
+**몸의 자세**
+
+**다리를 꼰 모아: 겹친 다리 풀기**
+
+다리가 겹치면 어느 쪽 무릎인지 헷갈리기 쉽다. 색으로 나눠 본다.
+
+**[그림 10-45] 다리를 꼰 모아: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 10-45](figures/site14_st14_sit_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 어깨선: 거의 수평
+- 골반선: 15도, 화면 왼쪽이 낮다
+- 두 무릎의 높이 차: 머리 길이의 0.46배
+- 올린 발: 아래 발보다 머리 0.5개만큼 높다
+
+이 값을 문장으로 옮겨 다른 인물(하루)에게 넣는다. 치마 대신 바지를 입혀, 가려졌던 허벅지와 골반이 구도선대로 이어지는지 본다.
+
+**[표 10-17] 다리를 꼰 모아: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: Haru, an adult woman in her twenties, long straight pink hair with navy streaks, one thick navy streak down the center of the bangs, two round hair buns, blue eyes, wearing a lavender hoodie, blue jeans and sneakers. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 자세 | 왼다리를 오른다리 위에 올리고 앉는다 | Pose: sitting on a wooden chair turned slightly to the viewer's left, left leg crossed over the right leg, only the right foot on the floor. |
+| 팔 | 왼팔은 등받이에, 오른손은 무릎에 둔다 | Arms: left arm resting on the top of the backrest, right hand resting on the upper knee. |
+| 범위 | 의자 다리까지 다 담는다 | Framing: full body with the whole chair inside the frame, camera at chest height. |
+| 고친 곳 | 처음 요청문에는 오른손 이야기가 없어 AI가 알아서 무릎에 올렸다. 두 무릎이 따로 보이게 높이와 자리를 적는다 | Both knees are clearly separated: the upper knee is higher and further to the viewer's left than the lower knee. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+요소를 줄마다 하나씩 이으면 실제로 넣은 프롬프트가 된다. 아래가 B에 넣은 글의 전문이다. 줄의 머리에 붙은 `Character:`, `Framing:`, `Art style:` 같은 이름이 요소를 나누는 구분 기호다.
+
+```
+Illustration, vertical 2:3.
+The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. It is a stick-figure skeleton: gray oval = head, green = shoulders and hips, yellow = the character's right arm, red = left arm, purple = right leg, blue = left leg.
+Character: Haru, an adult woman in her twenties, long straight pink hair with navy streaks, one thick navy streak down the center of the bangs, two round hair buns, blue eyes, wearing a lavender hoodie, blue jeans and sneakers. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here.
+Pose: sitting on a wooden chair turned slightly to the viewer's left, left leg crossed over the right leg, only the right foot on the floor.
+Arms: left arm resting on the top of the backrest, right hand resting on the upper knee.
+Framing: full body with the whole chair inside the frame, camera at chest height.
+Both knees are clearly separated: the upper knee is higher and further to the viewer's left than the lower knee.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background.
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
+Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+A에는 같은 글에서 구도선을 말하는 첫 줄을 빼고 넣었고, 그림은 인물의 기준 그림 한 장만 붙였다.
+
+**결과 점검.** 둘 다 다리를 꼬고 한 팔을 등받이에 걸쳤다. 의자의 높이와 발의 자리는 B가 구도선에 더 가깝다. B에는 요청문에 없던 흰 가운이 생겼다. 함께 넣은 기준 그림의 옷이 따라온 것이다.
+
+**카메라의 방향과 높이**
+
+**비스듬히 본 시아: 카메라가 옆으로 돌았다**
+
+인물은 그대로 서 있고 카메라만 둘레를 돌면 어깨가 좁아진다.
+
+**[그림 10-46] 비스듬히 본 시아: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 10-46](figures/site15_st15_yaw_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 어깨 너비 ÷ 머리 높이: 1.1배(관절 사이로 잰 값)
+- 45도 돌았을 때 남는 너비: 정면의 71%(계산한 값. 몸의 두께는 뺐다)
+- 키 ÷ 머리 높이: 6.6배(카메라가 눈높이여서 비율이 바뀌지 않는다)
+
+이 값을 문장으로 옮겨 다른 인물(하루)에게 넣는다. 몸, 얼굴, 발이 모두 같은 방향을 보는지 본다.
+
+**[표 10-18] 비스듬히 본 시아: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: Haru, an adult woman in her twenties, long straight pink hair with navy streaks, one thick navy streak down the center of the bangs, two round hair buns, blue eyes, wearing a lavender hoodie and a white lab coat, jeans and lavender sneakers. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 카메라의 방향 | 카메라가 옆으로 45도 돌아간다 | Camera: moved about 45 degrees around the figure, three-quarter view, the body faces the viewer's right. |
+| 카메라의 높이 | 카메라는 가슴 높이 | Height: camera at chest height, no looking up or down. |
+| 자세 | 오른손을 허리에 올린다 | Pose: right hand on the hip, left arm hanging down, weight on both feet. |
+| 범위 | 그림에 담을 범위 | Framing: full body, head to toe inside the frame, three-quarter view. |
+| 고친 곳 | 완성 그림은 발이 거의 정면을 보고 있어 몸을 돌린 방향과 어긋난다. 발도 같은 쪽을 보게 한다 | The feet also point toward the viewer's right, matching the body. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+**결과 점검.** 두 그림 모두 몸, 얼굴, 발이 같은 쪽을 본다. 다만 45도보다 더 돌아 거의 옆모습에 가깝다. 구도선에 어깨 너비를 넣었는데도 각도는 정확히 지켜지지 않았다.
+
+**바닥에서 올려다본 모아: 구두가 머리보다 크다**
+
+카메라가 바닥에 붙으면 가까운 발이 커지고 먼 얼굴이 작아진다.
+
+**[그림 10-47] 바닥에서 올려다본 모아: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 10-47](figures/site15_st15_low_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 구두 바닥 ÷ 머리 높이: 2.8배(얼굴보다 구두가 먼저 보인다)
+- 카메라의 눈높이: 아래에서 11%(지평선이 화면 아래쪽에 있다)
+- 세로선: 위로 갈수록 모인다(나무와 몸이 함께 좁아진다)
+
+이 값을 문장으로 옮겨 다른 인물(작화선생)에게 넣는다. 발을 줄여도 올려다보는 힘이 남는지 본다.
+
+**[표 10-19] 바닥에서 올려다본 모아: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: the Art Teacher, an adult woman in her late twenties, chin-length dark navy bob, a small yellow pencil-shaped hairpin on the viewer's right, calm narrow eyes, wearing a gray button-up shirt, long straight black trousers and black loafers. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 카메라의 높이 | 카메라를 바닥 가까이 내린다 | Camera: placed low near the ground, looking up; the horizon is in the lower tenth of the picture. |
+| 크기 | 앞발은 머리의 1.4배까지만 키운다 | Size: the front shoe is about 1.4 times the height of the head, not larger; the head stays clearly readable. |
+| 선 | 세로선이 위로 갈수록 모인다 | Lines: tree trunks and the body converge toward the top of the picture. |
+| 범위 | 그림에 담을 범위 | Framing: full body, head to toe inside the frame, walking toward the viewer. |
+| 고친 곳 | 완성 그림은 구두가 화면을 덮어 인물이 가려진다. 구도선의 발도 작게 고쳤다. 긴 바지를 입힌다 | Low angle, but nothing is visible under clothing; she wears long trousers. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Background: a park path with tall trees and a blue sky. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+**결과 점검.** 발을 줄여도 나무와 몸이 위로 모여 올려다보는 힘이 남았다. B는 몸과 지평선의 자리가 구도선과 거의 겹친다. A에는 기준 그림에 있던 스케치북이 따라왔다.
+
+세 그림에서 볼 것은 둘이다. 첫째, 다리를 꼰 자세나 올려다본 높이처럼 자리로 정해지는 것은 구도선을 함께 넣은 B가 더 가깝게 옮겼다. 둘째, 각도는 구도선을 넣어도 정확히 지켜지지 않았다. 45도라고 적은 카메라가 거의 옆모습까지 돌아갔다. 숫자를 적었다고 그 숫자대로 나오는 것은 아니다. 받은 그림에 구도선을 다시 그어 재 보고, 어긋난 줄을 고쳐 다시 넣는다.
+
+> **해 보기 10-4**
+> 마음에 드는 온몸 그림 한 장에 어깨선, 골반선, 두 팔과 두 다리를 막대로 그어 구도선을 만들어 보자. 어깨선과 골반선이 어느 쪽으로 기울었는지 적고, [표 10-17]의 자세 줄을 내 그림에 맞게 고쳐 쓴다. [인물] 줄만 내 캐릭터로 바꿔 넣고, 바꾸지 않은 자세가 그대로 남았는지 구도선에 겹쳐 본다.
+
 ### 이 장의 정리와 확인 문제
 
 1. 머리의 높이가 22cm인 캐릭터를 7등신으로 그리면 키는 얼마이고 가랑이는 발에서 얼마의 높이에 오는가. (풀이: 22 × 7 = 154cm, 가랑이는 154 ÷ 2 = 77cm)

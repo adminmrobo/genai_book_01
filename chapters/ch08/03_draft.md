@@ -683,6 +683,101 @@ AI에게 "캐릭터다운 포즈"라고 하면 모두 손을 흔들거나 브이
 
 **결과 점검.** 참고 그림 없이 위 글만 넣어 2027년 1월에 받은 그림이다. [표 8-19]로 본다. 요청과 같은 곳: 머리 위로 솟은 큰 붓 지팡이가 가장 먼저 눈에 들어온다. 짧은 망토와 바지를 입었고, 남색이 가장 넓다. 정면으로 서서 두 팔을 몸에서 뗐고 머리끝부터 발끝까지 담겼다. 요청에 없던 곳: 허리까지 오는 긴 물결 머리, 허리에 찬 붓 주머니, 길게 늘어진 천 띠, 머리 장식과 붉은 보석이 더해졌다. 머리 모양을 적지 않았으므로 AI가 정했다. 보조색과 강조색도 이름을 적지 않아 AI가 베이지색과 금색을 골랐다. "그 밖의 장식은 작게, 몸 가까이에"라고 적었지만 천 띠는 무릎 아래까지 내려온다. 지팡이의 끝은 그림의 위쪽 가장자리에 거의 닿았다. 이 그림이 누리집의 작화선생과 다른 사람으로 보이는 까닭도 여기에 있다. 주문서에 적지 않은 것은 만들 때마다 달라진다. 같은 사람을 다시 받으려면 머리 모양과 색의 이름을 주문서에 더하고, 처음 받은 그림을 참고 그림으로 함께 넣는다.
 
+### 8.8.1 실제 그림으로 해 보기: 구도선을 꺼내고 프롬프트로 옮긴다
+
+이 장에서 배운 것이 완성된 그림 안에서 어디에 있는지 찾아본다. 순서는 넷이다. 완성 그림 위에 구도선을 긋는다. 구도선에서 길이와 넓이를 잰다. 잰 값을 문장으로 옮긴다. 그 문장과 구도선 그림을 함께 넣어 다른 인물로 다시 만든다.
+
+구도선은 완성 그림에서 큰 덩어리와 선의 자리만 남긴 그림이다. 이 책의 구도선은 자동으로 뽑은 것이 아니다. 그림을 보고 손으로 짚은 자리이며, 저자의 누리집 각 편의 '구조 분해' 쪽에 실린 것이다. 옷의 구도선에서 초록은 옷의 큰 덩어리, 빨강은 몸의 윤곽 밖으로 튀어나온 곳, 주황은 강조한 곳, 파랑은 망토의 옅은 안감이다.
+
+그림마다 넷을 나란히 놓았다. 완성 그림, 구도선, A, B다. A는 글만 넣은 결과이고 B는 글과 구도선 그림을 함께 넣은 결과다. 두 결과 모두 옮겨 갈 인물의 기준 그림 한 장을 함께 넣었다. 프롬프트는 영어로 넣었으므로 넣은 글을 그대로 싣고 뜻을 곁에 적는다.
+
+**별빛 망토의 시아: 삼각형 하나로 끝낸다**
+
+머리부터 바닥까지가 하나의 삼각형이다.
+
+**[그림 8-34] 별빛 망토의 시아: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 8-34](figures/site11_st11_cloak_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 밑단 너비 ÷ 어깨 너비: 3.5배
+- 검은색의 비율: 74%(머리카락까지 넣은 값)
+- 강조: 목 아래의 보석 하나
+
+이 값을 문장으로 옮겨 다른 인물(작화선생)에게 넣는다. 머리가 짧은 인물에게서도 삼각형이 유지되는지 본다.
+
+**[표 8-21] 별빛 망토의 시아: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: the Art Teacher, an adult woman in her late twenties, chin-length dark navy bob, a small yellow pencil-shaped hairpin on the viewer's right, calm narrow eyes; the clothes are the cloak costume described below. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 옷의 큰 덩어리 | 망토와 치마를 한 삼각형으로 묶는다 | Costume: a floor-length black hooded cloak over a long black dress, together forming one tall triangle from the shoulders to the floor. |
+| 안쪽 색 | 망토 안감에만 별을 넣는다 | Lining: the inside of the cloak is pale gray-violet with small stars, visible as two long stripes. |
+| 강조 | 목 아래 보석 하나만 둔다 | Accent: a single violet gem at the collar; both arms hang straight down. |
+| 범위 | 그림에 담을 범위 | Framing: full body, head to toe inside the frame, front view. |
+| 고친 곳 | 완성 그림은 손이 망토 안에 있어 작게 보면 팔이 사라진다. 두 손이 안감 앞에 보이게 한다 | Both hands are visible in front of the pale lining, clearly separated from the cloak. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+요소를 줄마다 하나씩 이으면 실제로 넣은 프롬프트가 된다. 아래가 B에 넣은 글의 전문이다. 줄의 머리에 붙은 `Character:`, `Framing:`, `Art style:` 같은 이름이 요소를 나누는 구분 기호다.
+
+```
+Illustration, vertical 2:3.
+The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. It is a costume design map: gray oval = head, green shapes = the big masses of the costume, red = parts that stick out of the body silhouette, orange = accent parts, gray lines = arms, legs and shoes, golden lines = flowing movement, blue shapes = the pale inner lining of a cloak.
+The guide colors only label the parts: eyebrows, eyes and hair keep the character's own natural colors. Do not add glasses, accessories or hair strands that are not described below.
+Character: the Art Teacher, an adult woman in her late twenties, chin-length dark navy bob, a small yellow pencil-shaped hairpin on the viewer's right, calm narrow eyes; the clothes are the cloak costume described below. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here.
+Costume: a floor-length black hooded cloak over a long black dress, together forming one tall triangle from the shoulders to the floor.
+Lining: the inside of the cloak is pale gray-violet with small stars, visible as two long stripes.
+Accent: a single violet gem at the collar; both arms hang straight down.
+Framing: full body, head to toe inside the frame, front view.
+Both hands are visible in front of the pale lining, clearly separated from the cloak.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background.
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
+Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+A에는 같은 글에서 구도선을 말하는 첫 줄을 빼고 넣었고, 그림은 인물의 기준 그림 한 장만 붙였다.
+
+**결과 점검.** 머리가 짧은 작화선생에게서도 삼각형이 유지되었다. B는 밑단의 너비까지 구도선과 겹쳐 삼각형이 넓고 안정되어 보인다. A는 삼각형이 좁다. 두 그림 모두 손이 안감 앞에서 또렷하게 보인다.
+
+**프롬프트는 복사해 붙이는 글이 아니다.** 위의 글을 통째로 복사해 넣으면 작화선생이 망토를 입은 그림이 다시 나올 뿐이다. 내 캐릭터의 그림을 얻으려면 어느 줄이 무슨 일을 하는지 알고 그 줄만 바꿔야 한다. 그래서 프롬프트를 한 덩어리로 쓰지 않고 요소마다 줄을 나누고, 줄의 머리에 이름을 붙인다. 이름이 구분 기호다. 구분 기호가 있으면 사람은 바꿀 줄을 찾기 쉽고, AI는 어디까지가 옷 이야기이고 어디부터가 카메라 이야기인지 헷갈리지 않는다.
+
+우리말로 쓸 때는 대괄호로 이름을 붙인다. 아래는 위 프롬프트의 짜임을 우리말 틀로 옮긴 것이다. 이 틀로 만든 결과는 이 책에 싣지 않았다.
+
+```
+[크기] 세로로 긴 그림, 2:3
+[구도선] 첫째 첨부 그림은 구도선이다. 자리와 각도와 크기와 범위를 그대로 따른다. 선과 점과 색은 그리지 않는다.
+[인물] (내 캐릭터의 머리, 눈, 늘 있는 것, 옷) 둘째 첨부 그림의 얼굴과 머리와 색을 따른다.
+[요소 1] (구도선에서 잰 값 하나를 문장으로)
+[요소 2] (잰 값 하나를 문장으로)
+[요소 3] (잰 값 하나를 문장으로)
+[범위] (온몸, 허리 위, 얼굴 가운데 하나)
+[고친 곳] (완성 그림에서 어긋난 한 가지)
+[화풍과 배경] (윤곽, 칠하는 법, 배경)
+[지킬 것] 어른으로 그린다. 손가락은 다섯. 그림 안에 글자 없음.
+```
+
+**[표 8-22] 무엇을 바꾸려면 어느 줄을 고치는가**
+
+| 바꾸려는 것 | 고칠 줄 | 그대로 둘 줄 | 함께 바꿀 것 |
+|---|---|---|---|
+| 인물 | [인물] | 나머지 모두 | 둘째 첨부 그림(인물의 기준 그림) |
+| 옷의 모양이나 자세, 표정 | [요소] 가운데 그 줄 하나 | [인물], [화풍과 배경] | 구도선 그림에서 그 선 |
+| 카메라 | [범위]와 카메라를 적은 줄 | [인물], 자세를 적은 줄 | 구도선의 지평선과 원근선 |
+| 화풍 | [화풍과 배경] | 나머지 모두 | 없음 |
+
+복사해 붙이는 것으로 끝나지 않는 까닭은 이 장과 다음 두 장의 실제 결과에서 네 가지로 드러난다.
+
+- **첨부한 그림도 프롬프트의 일부다.** 글만 복사해 넣으면 A가 된다. [그림 8-34]의 A는 삼각형이 좁고, 구도선을 함께 넣은 B는 밑단의 너비까지 겹친다.
+- **적지 않은 것은 기준 그림에서 따라온다.** 10.10.1절의 앉은 그림에서는 요청문에 없던 흰 가운이, 올려다본 그림에서는 스케치북이 기준 그림에서 따라왔다. 옷과 손에 든 것은 [인물] 줄에 적는다.
+- **숫자는 그 그림에서 잰 것이다.** "밑단이 어깨의 3.5배"는 시아의 망토에서 잰 값이다. 내 캐릭터의 그림에서는 내가 다시 잰다.
+- **고친 줄이 듣지 않을 때가 있다.** 9.7.1절의 옆얼굴에서는 뒤통수를 줄이라는 줄이 듣지 않았고, 10.10.1절에서는 45도라고 적은 카메라가 더 돌아갔다. 결과를 구도선에 다시 겹쳐 보고 어긋난 요소의 줄만 고친다.
+
+> **해 보기 8-5**
+> 내 캐릭터의 설정 그림 위에 큰 덩어리를 따라 선을 그어 구도선을 만들어 보자. 밑단과 어깨의 너비를 재어 문장 하나로 옮기고, 위의 우리말 틀을 채운다. 글만 넣은 결과와 구도선을 함께 넣은 결과를 나란히 놓고 어디가 다른지 적는다.
+
 ### 이 장의 정리와 확인 문제
 
 1. 색을 다 정한 뒤에 실루엣을 바꾸고 싶어졌다. 가장 먼저 떠올릴 것은 무엇인가.

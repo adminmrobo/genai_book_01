@@ -630,6 +630,167 @@ AI에게 "약한 미소, 중간 웃음, 강한 웃음"이라고 세기를 낱말
 | 어른으로 보이는가 | 볼과 눈 때문에 어려 보이지 않는가 |
 | 늘 있는 것 | 머리띠와 리본이 제자리에 있는가 |
 
+### 9.7.1 실제 그림으로 해 보기: 얼굴과 표정의 구도선
+
+8.8.1절과 같은 순서로 얼굴을 본다. 완성 그림 위에 구도선을 긋고, 재고, 문장으로 옮기고, 구도선과 함께 넣는다. 프롬프트의 짜임도 같다. 달라지는 것은 요소의 줄이다.
+
+얼굴의 구도선에서 파란 가로선은 눈의 높이, 파란 타원은 눈의 너비와 자리, 빨간 막대는 두 눈 사이다. 청록 선은 정수리, 눈썹, 코 밑, 턱의 높이이고 주황 선은 입, 회색 선은 얼굴의 테두리다. 표정의 구도선에서는 빨간 선이 눈썹, 파란 모양이 눈, 주황 모양이 입이다. 금색 선과 점은 눈물과 땀이고, 자주색 선은 붉은 기나 그늘 같은 기호다.
+
+**얼굴의 자리**
+
+**담담한 시아: 눈 사이가 좁을 때**
+
+차분하고 집중한 인상을 주는 얼굴이다. 눈 사이를 재면 까닭이 보인다.
+
+**[그림 9-36] 담담한 시아: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 9-36](figures/site03_st03_calm_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 눈 사이 ÷ 눈 너비: 0.77배
+- 눈 높이: 정수리에서 66%(정수리가 0%, 턱끝이 100%다. 아래로 내려갈수록 앳되어 보인다)
+- 눈 너비 ÷ 얼굴 너비: 0.32배
+
+이 값을 문장으로 옮겨 다른 인물(눈 사이를 벌린 시아)에게 넣는다. 간격만 바꿨을 때 인상이 부드러워지는지 본다.
+
+**[표 9-17] 담담한 시아: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: Sia, an adult woman in her twenties, long straight jet-black hair, gray eyes, small silver drop earrings, wearing a black dress with a white frilled apron and a gray bow. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 기준선 | 정면이고 눈 높이는 수평이다 | Face lines: front view, eye line level and horizontal. |
+| 눈 | 눈 사이를 눈 하나 너비까지 벌린다 | Eyes: slightly narrower eyes, the distance between them equals exactly one eye width. |
+| 표정 | 힘을 뺀 입과 곧은 눈썹 | Expression: calm and neutral, relaxed straight brows, a barely visible smile. |
+| 고친 곳 | 완성 그림은 눈 사이가 눈 하나보다 좁다. 두 눈을 조금 바깥으로 옮긴다 | Move both eyes slightly outward; do not let them drift toward the nose. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+요소를 줄마다 하나씩 이으면 실제로 넣은 프롬프트가 된다. 아래가 B에 넣은 글의 전문이다. 줄의 머리에 붙은 `Character:`, `Framing:`, `Art style:` 같은 이름이 요소를 나누는 구분 기호다.
+
+```
+Illustration, vertical 2:3.
+The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. It is a face construction drawing: blue line = eye level, blue ovals = eye width and position, red bar = distance between the eyes, teal lines = top of head, brows, nose base and chin, orange line = mouth, gray = face outline.
+Character: Sia, an adult woman in her twenties, long straight jet-black hair, gray eyes, small silver drop earrings, wearing a black dress with a white frilled apron and a gray bow. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here.
+Face lines: front view, eye line level and horizontal.
+Eyes: slightly narrower eyes, the distance between them equals exactly one eye width.
+Expression: calm and neutral, relaxed straight brows, a barely visible smile.
+Move both eyes slightly outward; do not let them drift toward the nose.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background.
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
+Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+A에는 같은 글에서 구도선을 말하는 첫 줄을 빼고 넣었고, 그림은 인물의 기준 그림 한 장만 붙였다.
+
+**결과 점검.** 눈 사이가 눈 너비의 0.77배에서 약 1.15배로 벌어졌다. 목표한 1배보다 조금 넓지만 인상은 부드러워졌다. 글만 넣은 A도 약 1.15배로 똑같이 벌어졌다. 이 요소는 글만으로도 옮겨졌다.
+
+**시아의 옆얼굴: 귀는 가운데보다 뒤**
+
+옆얼굴에서 가장 자주 틀리는 귀의 자리를 본다.
+
+**[그림 9-37] 시아의 옆얼굴: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 9-37](figures/site03_st03_profile_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 코끝에서 귀까지: 머리 앞뒤 길이의 59%(50%를 넘으면 귀가 가운데보다 뒤에 있다)
+- 머리 앞뒤 ÷ 위아래: 0.96배(머리카락까지 넣은 값)
+- 입술: 코끝과 턱끝을 이은 선 가까이
+
+이 값을 문장으로 옮겨 다른 인물(뒤통수를 줄인 시아)에게 넣는다. 뒤통수를 줄여도 귀의 자리가 유지되는지 본다.
+
+**[표 9-18] 시아의 옆얼굴: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: Sia, an adult woman in her twenties, long straight jet-black hair, gray eyes, small silver drop earrings, wearing a black dress with a white frilled apron and a gray bow. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 기준선 | 왼쪽을 보는 완전한 옆모습 | Face lines: exact side view facing the viewer's left, eye line level, only one eye visible. |
+| 귀 | 귀는 가운데보다 조금 뒤, 눈썹과 코 사이의 높이 | Ear: placed slightly behind the middle of the head, its top at brow level and its bottom at nose level. |
+| 옆선 | 이마, 코끝, 입술, 턱이 차례로 이어진다 | Profile line: small nose tip, lips close to the line from nose tip to chin, soft chin. |
+| 고친 곳 | 완성 그림은 머리카락이 부풀어 뒤통수가 조금 크게 보인다. 머리카락을 뒤통수에 붙인다 | The hair lies flat against the back of the skull, no extra volume behind the head. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+**결과 점검.** B의 귀는 앞뒤 길이의 약 58% 자리로 완성 그림과 거의 같다. 줄이려던 뒤통수는 거의 줄지 않았다. 긴 머리카락이 덮고 있으면 머리뼈의 선만으로는 부피를 줄이기 어렵다. A의 귀도 약 58% 자리여서 둘의 차이가 거의 없다. 고친 줄이 듣지 않은 보기다.
+
+**표정**
+
+표정은 9.5절에서 배운 대로 눈썹, 눈, 입을 한 줄씩 따로 적는다. "슬픈 얼굴"이라고 한 줄로 적지 않는다.
+
+**슬픔: 눈물이 볼을 타고 흐른다**
+
+눈은 기쁠 때처럼 감겼는데 눈썹과 입이 슬픔을 알려 준다.
+
+**[그림 9-38] 슬픔: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 9-38](figures/site08_st08_sad_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 열쇠가 되는 신호: 안쪽이 올라간 눈썹과 눈물
+- 눈썹의 기울기: 23도(안쪽이 높다. 화면 왼쪽 눈썹)
+- 입의 높이 ÷ 얼굴 높이: 9%
+- 눈물: 두 줄, 눈에서 턱까지
+
+이 값을 문장으로 옮겨 다른 인물(모아)에게 넣는다. 감은 눈을 곧게 바꾸면 슬픔이 더 또렷해지는지 본다.
+
+**[표 9-19] 슬픔: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: Moa, an adult woman in her twenties, long wavy ash-beige hair, white frilled headband, white ribbon over her LEFT ear (viewer's right), amber eyes, wearing a camel cardigan over a white blouse with a plaid bow. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 눈 | 꼭 감고 눈물을 흘린다 | Eyes: squeezed shut, tears streaming from both eyes down to the jaw in two clear lines. |
+| 눈썹 | 안쪽이 올라간다 | Eyebrows: inner ends pulled up, wrinkled together. |
+| 입 | 네모나게 벌리고 떨린다 | Mouth: sobbing, open in a trembling rectangular shape, both rows of teeth partly visible, corners pulled down. |
+| 범위 | 그림에 담을 범위 | Framing: close-up portrait, the head fills most of the picture, cropped at the upper chest; not a full-body picture. |
+| 고친 곳 | 감은 눈이 위로 볼록하면 웃는 눈과 헷갈린다. 감은 눈꺼풀을 곧은 선에 가깝게 한다 | The closed eyelids are tight and wrinkled, almost straight lines, not happy arcs. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+**결과 점검.** 둘 다 감은 눈 위로 눈썹 안쪽이 올라가 웃는 눈과 헷갈리지 않는다. 눈물이 흐르는 자리도 비슷하다. B의 입은 구도선보다 크게 벌어졌다.
+
+**공포: 입이 옆으로 당겨진다**
+
+놀람과 눈은 비슷한데 눈썹과 입이 다르다.
+
+**[그림 9-39] 공포: 완성 그림, 구도선, 옮겨 만든 두 결과**
+
+![그림 9-39](figures/site08_st08_fear_set.png)
+
+구도선에서 잰 값은 다음과 같다.
+
+- 열쇠가 되는 신호: 옆으로 당겨진 입
+- 입의 높이 ÷ 너비: 0.23배(놀람은 0.60배였다)
+- 눈썹의 기울기: 17도(안쪽이 높다. 화면 오른쪽 눈썹)
+
+이 값을 문장으로 옮겨 다른 인물(시아)에게 넣는다. 붉은 기를 빼고 이마를 창백하게 하면 공포가 세지는지 본다.
+
+**[표 9-20] 공포: 프롬프트를 요소로 나눈 것**
+
+| 요소 | 하려는 것 | 실제로 넣은 줄 |
+|---|---|---|
+| 구도선 | 첫째 첨부 그림이 구도선임을 알린다. 자리와 각도는 따르되 선과 색은 그리지 말라고 한다 | The FIRST attached image is a structure guide (colored lines on white). Follow its positions, angles, sizes and framing exactly, but do NOT draw the guide lines, dots or colors in the final picture. (뒤에 색의 뜻을 적은 문장이 이어진다) |
+| 인물 | 누구를 그리는지와 옷. 둘째 첨부 그림의 얼굴과 머리와 색을 따르게 한다 | Character: Sia, an adult woman in her twenties, long straight jet-black hair, gray eyes, small silver drop earrings, wearing a black dress with a white frilled apron and a gray bow. Match the face, hair, colors and accessories of the SECOND attached image; the clothes are as written here. |
+| 입 | 옆으로 당기고 떨린다 | Mouth: lips stretched sideways, thin trembling opening, one corner lower. |
+| 눈썹 | 안쪽이 올라가 서로 가까워진다 | Eyebrows: inner ends raised and drawn together. |
+| 눈 | 크게 뜨고 굳는다 | Eyes: wide open and frozen, irises slightly small, no smile at all. |
+| 범위 | 그림에 담을 범위 | Framing: close-up portrait, the head fills most of the picture, cropped at the upper chest; not a full-body picture. |
+| 고친 곳 | 완성 그림은 볼의 붉은 기가 따뜻해 보여 공포가 약해진다. 붉은 기를 빼고 이마에 푸른 그늘을 넣는다 | Pale face without any blush, a faint bluish shade on the forehead. |
+| 화풍과 배경 | 그림의 꼴과 배경 | Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading. Plain off-white background. |
+| 지킬 것 | 어른으로 그린다, 손가락은 다섯, 실제 사람이나 이름난 캐릭터를 닮지 않게, 글자 없음 | All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. Broadcast-safe everyday clothing exactly as described; correct hands with five fingers; not resembling any real person or famous character; no text, letters, numbers or logos in the image. |
+
+**결과 점검.** B의 눈썹, 눈, 입이 구도선과 거의 겹친다. 한쪽으로 기운 입까지 옮겨졌다. 두 그림 모두 이마에 푸른 그늘이 생겨 공포가 세졌다.
+
+네 그림에서 세 가지가 보인다. 눈 사이를 벌리는 일은 글만으로도 옮겨졌다(A와 B가 같았다). 한쪽으로 기운 입처럼 말로 적기 어려운 모양은 구도선을 함께 넣은 B에서 옮겨졌다. 뒤통수를 줄이는 일은 글과 구도선을 함께 넣어도 듣지 않았다. 어느 요소가 글로 옮겨지고 어느 요소가 그림이 있어야 옮겨지는지는 해 보아야 안다. 그래서 요소를 줄로 나눠 두고, 듣지 않은 줄만 골라 고친다.
+
+> **해 보기 9-4**
+> 내 캐릭터의 정면 얼굴 그림에 눈의 높이, 두 눈의 너비, 눈 사이를 그어 구도선을 만들어 보자. 눈 사이 ÷ 눈 너비를 재고, [표 9-17]의 눈 줄을 내 값에 맞게 고쳐 쓴다. 글만 넣은 결과와 구도선을 함께 넣은 결과에서 눈 사이를 다시 재어 견준다.
+
 ### 이 장의 정리와 확인 문제
 
 1. 머리 높이가 30이다. [표 9-1]의 기준으로 위 눈꺼풀과 코 밑은 꼭대기에서 얼마에 오는가. (풀이: 위 눈꺼풀 30 ÷ 2 = 15, 코 밑 30 − 30 ÷ 4 = 22.5)
