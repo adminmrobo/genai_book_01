@@ -116,7 +116,7 @@ plain('생성형 AI와 프롬프트', 'cover', 'cover')
 for q in PROTO: q.remove()
 plain('콘텐츠 디자인에서 데이터 분석까지', 'center', 'h2')
 plain(f'원고 초안 · {datetime.date.today().isoformat()} 묶음 · 제목은 임시', 'center', 'small')
-para('이 파일은 머리말, 14개 장의 본문 초안, 부록을 한 권으로 묶은 것이다. 글꼴, 판형, 쪽 나눔은 출판 양식이 정해진 뒤에 맞춘다.', 'flat')
+para('이 파일은 머리말, 14개 장의 본문 초안, 부록을 한 권으로 묶은 것입니다. 글꼴, 판형, 쪽 나눔은 출판 양식이 정해진 뒤에 맞춥니다.', 'flat')
 # 차례
 p = head('차례', 'h1', 2)
 plain('이 책을 읽는 법', 'flat', 'toc')
