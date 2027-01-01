@@ -4,7 +4,7 @@
 
 ## 돌리는 법
 
-1. `pip install openai`
+1. `pip install openai` (이미 설치했다면 건너뛴다)
 2. 환경 변수 `OPENAI_API_KEY`에 키를 넣는다(대화창에는 적지 않는다).
 3. `python run_prompts.py --dry-run` 으로 목록을 본다.
 4. `python run_prompts.py --limit 3` 으로 세 건만 먼저 돌려 `out/` 의 파일을 열어 본다.
@@ -25,7 +25,7 @@
 | 1 | 1 |
 | 2 | 7 |
 | 3 | 19 |
-| 4 | 16 |
+| 4 | 18 |
 | 5 | 22 |
 | 6 | 13 |
 | 11 | 5 |
