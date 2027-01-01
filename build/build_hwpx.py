@@ -24,7 +24,7 @@ def para(text, small=False):
 def box(lines):
     t = doc.add_table(1, 1, width=42520); t.cell(0, 0).set_text('\n'.join(clean(l) for l in lines)); stat['상자'] += 1; doc.add_paragraph('')
 def table(rows):
-    rows = [[clean(c.strip()) for c in r.strip().strip('|').split('|')] for r in rows if not re.match(r'^\|[\s:|-]+\|$', r.strip())]
+    rows = [[clean(c.strip().replace('<br>', ' ')) for c in r.strip().strip('|').split('|')] for r in rows if not re.match(r'^\|[\s:|-]+\|$', r.strip())]
     n = max(len(r) for r in rows); t = doc.add_table(len(rows), n, width=42520, header_rows=1)
     for i, r in enumerate(rows):
         for j in range(n): t.cell(i, j).set_text(r[j] if j < len(r) else '')
@@ -59,7 +59,18 @@ def chapter(c, path=None):
                 x = L[j][1:].strip()
                 if x.startswith('기존 원고의 그림을 그대로 쓴다'): j += 1; continue
                 x = re.sub(r'^받을 실행 결과\((.+)\)$', r'[실행 결과가 들어갈 자리: \1]', x); x = re.sub(r'^(새로 만드는|받을) 그림\((.+?)\).*$', r'[받을 그림: \2]', x); buf.append(x); j += 1
-            if buf: box(buf)
+            seg = []
+            for x in buf + [None]:
+                if x is not None and x.startswith('|') and (not seg or seg[-1].startswith('|')): seg.append(x); continue
+                if seg and seg[0].startswith('|'):
+                    if len(seg) > 1: table(seg)
+                    else: box(seg)
+                    seg = []
+                if x is None:
+                    if seg: box(seg)
+                    break
+                if seg and x.startswith('|'): box(seg); seg = [x]
+                else: seg.append(x)
             i = j; continue
         if re.match(r'\d+\. ', l): para(l); i += 1; continue
         if l.startswith('- '): para('· ' + l[2:]); i += 1; continue
