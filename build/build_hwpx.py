@@ -71,7 +71,7 @@ def picture(path):
     wmm = 65 if h > w * 1.2 else (100 if w < h * 1.3 else 148)
     doc.add_picture(b.getvalue(), 'jpg', width_mm=wmm, height_mm=wmm * h / w, alignment='CENTER'); stat['그림'] += 1
 QUOTE, RESULT, CODE = '#FFF9E8', '#EEF4FB', '#F3F3F3'
-KINDS = [('해 보기', '#C98A00', '#FFF9E8'), ('더 해 보기', '#C98A00', '#FFF9E8'), ('실무 메모', '#2E7D5B', '#EEF7F1'), ('박사의 실무 메모', '#2E7D5B', '#EEF7F1'), ('하루의 물음', '#6A4C93', '#F4F0F9'), ('주판봇의 실수', '#C8553D', '#FCF1EE'), ('초파리의 점검', '#2B6CB0', '#EDF4FB'), ('[참고]', '#5F6B7A', '#F3F4F6'), ('[읽을거리]', '#5F6B7A', '#F3F4F6'),
+KINDS = [('해 보기', '#C98A00', '#FFF9E8'), ('더 해 보기', '#C98A00', '#FFF9E8'), ('실무 메모', '#2E7D5B', '#EEF7F1'), ('박사의 실무 메모', '#2E7D5B', '#EEF7F1'), ('박사의 정리', '#2E7D5B', '#EEF7F1'), ('하루의 물음', '#6A4C93', '#F4F0F9'), ('주판봇의 실수', '#C8553D', '#FCF1EE'), ('초파리의 점검', '#2B6CB0', '#EDF4FB'), ('[참고]', '#5F6B7A', '#F3F4F6'), ('[읽을거리]', '#5F6B7A', '#F3F4F6'),
          ('이 장을 읽고 나면', '#1F3A5F', '#EEF2F8'), ('이 장에서 만드는 것', '#0B7A75', '#EAF6F5'), ('이 장에서 만든 것', '#0B7A75', '#EAF6F5'), ('보풀이의 한마디', '#3FA796', '#EFFAF7')]
 def kind_of(first):
     m = re.match(r'\*\*(.+?)\*\*', first.strip())
