@@ -12,7 +12,7 @@ doc = HwpxDocument.new(); S = doc.styles; W = 42520
 NAVY = '#1F3A5F'
 C = dict(body=S.ensure_run(size=10.5), bold=S.ensure_run(size=10.5, bold=True), small=S.ensure_run(size=9.5), smallb=S.ensure_run(size=9.5, bold=True),
          cover=S.ensure_run(size=24, bold=True, color=NAVY), part=S.ensure_run(size=20, bold=True, color=NAVY), h1=S.ensure_run(size=18, bold=True, color=NAVY),
-         h2=S.ensure_run(size=14, bold=True, color=NAVY), h3=S.ensure_run(size=12, bold=True), h4=S.ensure_run(size=11, bold=True), cap=S.ensure_run(size=9.5, bold=True, color='#333333'),
+         h2=S.ensure_run(size=14, bold=True, color=NAVY), h3=S.ensure_run(size=12, bold=True, color='#0B7A75'), white=S.ensure_run(size=9.5, bold=True, color='#FFFFFF'), monob=S.ensure_run(size=9, bold=True), h4=S.ensure_run(size=11, bold=True), cap=S.ensure_run(size=9.5, bold=True, color='#333333'),
          label=S.ensure_run(size=9.5, bold=True, color=NAVY), mono=S.ensure_run(size=9), toc=S.ensure_run(size=11))
 PROTO = []
 def proto(level=None, **kw):
@@ -70,6 +70,29 @@ def picture(path):
     wmm = 65 if h > w * 1.2 else (100 if w < h * 1.3 else 148)
     doc.add_picture(b.getvalue(), 'jpg', width_mm=wmm, height_mm=wmm * h / w, alignment='CENTER'); stat['그림'] += 1
 QUOTE, RESULT, CODE = '#FFF9E8', '#EEF4FB', '#F3F3F3'
+KINDS = [('해 보기', '#C98A00', '#FFF9E8'), ('더 해 보기', '#C98A00', '#FFF9E8'), ('실무 메모', '#2E7D5B', '#EEF7F1'), ('[참고]', '#5F6B7A', '#F3F4F6'), ('[읽을거리]', '#5F6B7A', '#F3F4F6'),
+         ('이 장을 읽고 나면', '#1F3A5F', '#EEF2F8'), ('이 장에서 만드는 것', '#0B7A75', '#EAF6F5'), ('이 장에서 만든 것', '#0B7A75', '#EAF6F5'), ('보풀이의 한마디', '#3FA796', '#EFFAF7')]
+def kind_of(first):
+    m = re.match(r'\*\*(.+?)\*\*', first.strip())
+    if not m: return None
+    for k, dark, light in KINDS:
+        if m.group(1).startswith(k): return dark, light
+def labeled(lines, dark, light):
+    """이름표 줄과 내용 줄로 된 상자."""
+    body = [('· ' + x[2:]) if x.startswith('- ') else x for x in lines[1:] if x.strip()] or ['']
+    t = doc.add_table(2, 1, width=W); celltext(t.cell(0, 0), clean(lines[0]), 'white'); t.set_cell_shading(0, 0, dark)
+    celltext(t.cell(1, 0), '\n'.join(clean(x) for x in body), 'small'); t.set_cell_shading(1, 0, light)
+    try: t.set_in_margins(left=850, right=850, top=300, bottom=300)
+    except Exception: pass
+    stat['상자'] += 1; gap()
+def compare(lines):
+    """처음 쓴 프롬프트와 고친 프롬프트를 나란히 놓는다."""
+    k = lines.index('==='); t = doc.add_table(2, 2, width=W, header_rows=1)
+    celltext(t.cell(0, 0), '처음 쓴 프롬프트', 'white'); t.set_cell_shading(0, 0, '#8A8F98'); celltext(t.cell(0, 1), '고친 프롬프트', 'white'); t.set_cell_shading(0, 1, '#1F3A5F')
+    celltext(t.cell(1, 0), '\n'.join(lines[:k]), 'mono'); t.set_cell_shading(1, 0, '#F3F3F3'); celltext(t.cell(1, 1), '\n'.join(lines[k + 1:]), 'mono'); t.set_cell_shading(1, 1, '#EEF2F8')
+    try: t.set_in_margins(left=700, right=700, top=300, bottom=300)
+    except Exception: pass
+    stat['상자'] += 1; gap()
 def chapter(c, path=None):
     d = os.path.dirname(path) if path else os.path.join(R, 'chapters', f'ch{c:02d}'); L = open(path or os.path.join(d, '03_draft.md'), encoding='utf-8').read().split('\n'); i = 0; after_result = False
     while i < len(L):
@@ -82,7 +105,9 @@ def chapter(c, path=None):
         if l.startswith('```'):
             j = i + 1
             while j < len(L) and not L[j].startswith('```'): j += 1
-            box(L[i + 1:j], RESULT if after_result else CODE, 'mono'); after_result = False; i = j + 1; continue
+            if l.strip() == '```견줌': compare(L[i + 1:j])
+            else: box(L[i + 1:j], RESULT if after_result else CODE, 'mono')
+            after_result = False; i = j + 1; continue
         if l.startswith('|'):
             j = i
             while j < len(L) and L[j].startswith('|'): j += 1
@@ -93,6 +118,8 @@ def chapter(c, path=None):
                 x = L[j][1:].strip()
                 if x.startswith('기존 원고의 그림을 그대로 쓴다'): j += 1; continue
                 x = re.sub(r'^받을 실행 결과\((.+)\)$', r'[실행 결과가 들어갈 자리: \1]', x); x = re.sub(r'^(새로 만드는|받을) 그림\((.+?)\).*$', r'[받을 그림: \2]', x); buf.append(x); j += 1
+            kd = None if after_result or any(x.startswith('|') for x in buf) or not buf else kind_of(buf[0])
+            if kd: labeled(buf, *kd); i = j; continue
             shade = RESULT if after_result else QUOTE; seg = []
             for x in buf + [None]:
                 if x is not None and x.startswith('|') and (not seg or seg[-1].startswith('|')): seg.append(x); continue
