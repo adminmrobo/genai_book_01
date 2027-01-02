@@ -70,7 +70,7 @@ def picture(path):
     wmm = 65 if h > w * 1.2 else (100 if w < h * 1.3 else 148)
     doc.add_picture(b.getvalue(), 'jpg', width_mm=wmm, height_mm=wmm * h / w, alignment='CENTER'); stat['그림'] += 1
 QUOTE, RESULT, CODE = '#FFF9E8', '#EEF4FB', '#F3F3F3'
-KINDS = [('해 보기', '#C98A00', '#FFF9E8'), ('더 해 보기', '#C98A00', '#FFF9E8'), ('실무 메모', '#2E7D5B', '#EEF7F1'), ('[참고]', '#5F6B7A', '#F3F4F6'), ('[읽을거리]', '#5F6B7A', '#F3F4F6'),
+KINDS = [('해 보기', '#C98A00', '#FFF9E8'), ('더 해 보기', '#C98A00', '#FFF9E8'), ('실무 메모', '#2E7D5B', '#EEF7F1'), ('박사의 실무 메모', '#2E7D5B', '#EEF7F1'), ('하루의 물음', '#6A4C93', '#F4F0F9'), ('주판봇의 실수', '#C8553D', '#FCF1EE'), ('초파리의 점검', '#2B6CB0', '#EDF4FB'), ('[참고]', '#5F6B7A', '#F3F4F6'), ('[읽을거리]', '#5F6B7A', '#F3F4F6'),
          ('이 장을 읽고 나면', '#1F3A5F', '#EEF2F8'), ('이 장에서 만드는 것', '#0B7A75', '#EAF6F5'), ('이 장에서 만든 것', '#0B7A75', '#EAF6F5'), ('보풀이의 한마디', '#3FA796', '#EFFAF7')]
 def kind_of(first):
     m = re.match(r'\*\*(.+?)\*\*', first.strip())
@@ -88,7 +88,7 @@ def labeled(lines, dark, light):
 def compare(lines):
     """처음 쓴 프롬프트와 고친 프롬프트를 나란히 놓는다."""
     k = lines.index('==='); t = doc.add_table(2, 2, width=W, header_rows=1)
-    celltext(t.cell(0, 0), '처음 쓴 프롬프트', 'white'); t.set_cell_shading(0, 0, '#8A8F98'); celltext(t.cell(0, 1), '고친 프롬프트', 'white'); t.set_cell_shading(0, 1, '#1F3A5F')
+    celltext(t.cell(0, 0), '주판봇이 처음 쓴 프롬프트', 'white'); t.set_cell_shading(0, 0, '#8A8F98'); celltext(t.cell(0, 1), '고친 프롬프트', 'white'); t.set_cell_shading(0, 1, '#1F3A5F')
     celltext(t.cell(1, 0), '\n'.join(lines[:k]), 'mono'); t.set_cell_shading(1, 0, '#F3F3F3'); celltext(t.cell(1, 1), '\n'.join(lines[k + 1:]), 'mono'); t.set_cell_shading(1, 1, '#EEF2F8')
     try: t.set_in_margins(left=700, right=700, top=300, bottom=300)
     except Exception: pass
