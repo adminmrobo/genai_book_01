@@ -65,7 +65,8 @@ def table(rows):
 def picture(path):
     if not os.path.exists(path): stat['없는 그림'].append(path); plain('(그림 파일 없음: ' + os.path.basename(path) + ')', 'center', 'small'); return
     im = Image.open(path).convert('RGB'); w, h = im.size
-    if w > 1200: im = im.resize((1200, round(h * 1200 / w)), Image.LANCZOS)
+    mx = 2008 if os.path.basename(path).startswith('comic') else 1200
+    if w > mx: im = im.resize((mx, round(h * mx / w)), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, 'JPEG', quality=85)
     wmm = 65 if h > w * 1.2 else (100 if w < h * 1.3 else 148)
     doc.add_picture(b.getvalue(), 'jpg', width_mm=wmm, height_mm=wmm * h / w, alignment='CENTER'); stat['그림'] += 1
