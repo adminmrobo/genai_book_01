@@ -146,11 +146,12 @@ plain(f'원고 초안 · {datetime.date.today().isoformat()} 묶음 · 제목은
 para('이 파일은 머리말, 14개 장의 본문 초안, 부록을 한 권으로 묶은 것입니다. 글꼴, 판형, 쪽 나눔은 출판 양식이 정해진 뒤에 맞춥니다.', 'flat')
 # 차례
 p = head('차례', 'h1', 2)
-plain('이 책을 읽는 법', 'flat', 'toc')
+plain('등장인물 소개', 'flat', 'toc'); plain('이 책을 읽는 법', 'flat', 'toc')
 for name, chs in PARTS:
     plain(name, 'h4', 'h4')
     for c in chs: plain('　' + open(os.path.join(R, 'chapters', f'ch{c:02d}', '03_draft.md'), encoding='utf-8').readline().strip('# \n'), 'flat', 'toc')
 plain('부록', 'h4', 'h4'); plain('　확인 문제 풀이', 'flat', 'toc'); plain('　용어 찾아보기', 'flat', 'toc')
+chapter(0, os.path.join(R, 'chapters', 'front', '00_cast.md'))
 chapter(0, os.path.join(R, 'chapters', 'front', '00_guide.md'))
 for name, chs in PARTS:
     head(name, 'part', 1)
